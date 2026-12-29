@@ -14,5 +14,4 @@ plan365x is a calm, premium, and effortless productivity web app and PWA for the
 ## Deployment
 Hosted and ready to deploy on Vercel, Netlify, or GitHub Pages.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
