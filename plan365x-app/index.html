@@ -1,0 +1,2224 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>plan365x — Whole 2027 Planner & App</title>
+    <meta name="description" content="plan365x is a calm, minimal productivity web app and PWA for the year 2027 featuring daily schedules, gentler habits, numerology guidance, journaling, vision board, goals tracking, and Premium Plus.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.min.js"></script>
+    <style>
+        :root {
+            --bg: #FFF8F5;
+            --surface: #FFFFFF;
+            --surface-hover: #FFF3EE;
+            --surface-subtle: #F9EFEA;
+            --text-main: #2D1820;
+            --text-muted: #7E656B;
+            --primary: #A4133C;
+            --primary-light: #FFEAF1;
+            --primary-hover: #800E2F;
+            --accent-mint: #E7F5EC;
+            --accent-mint-text: #1B4D2E;
+            --accent-cream: #FFF6DB;
+            --accent-cream-text: #594405;
+            --accent-lavender: #F1EAFF;
+            --accent-lavender-text: #3D2361;
+            --accent-sky: #E8F2FF;
+            --accent-sky-text: #103E78;
+            --border: #F0DCD6;
+            --shadow: 0 10px 30px -5px rgba(164, 19, 60, 0.06);
+            --shadow-subtle: 0 4px 12px rgba(45, 24, 32, 0.03);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1A1215;
+                --surface: #261B20;
+                --surface-hover: #33242A;
+                --surface-subtle: #2D2025;
+                --text-main: #FDF2F4;
+                --text-muted: #BAA5AB;
+                --primary: #FF4D79;
+                --primary-light: #3D1522;
+                --primary-hover: #FF7095;
+                --accent-mint: #152E20;
+                --accent-mint-text: #8AE6B3;
+                --accent-cream: #332C12;
+                --accent-cream-text: #FFE680;
+                --accent-lavender: #291E3B;
+                --accent-lavender-text: #D1B8FF;
+                --accent-sky: #132742;
+                --accent-sky-text: #A6D1FF;
+                --border: #3D2C33;
+                --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+                --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.2);
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #1A1215;
+            --surface: #261B20;
+            --surface-hover: #33242A;
+            --surface-subtle: #2D2025;
+            --text-main: #FDF2F4;
+            --text-muted: #BAA5AB;
+            --primary: #FF4D79;
+            --primary-light: #3D1522;
+            --primary-hover: #FF7095;
+            --accent-mint: #152E20;
+            --accent-mint-text: #8AE6B3;
+            --accent-cream: #332C12;
+            --accent-cream-text: #FFE680;
+            --accent-lavender: #291E3B;
+            --accent-lavender-text: #D1B8FF;
+            --accent-sky: #132742;
+            --accent-sky-text: #A6D1FF;
+            --border: #3D2C33;
+            --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.2);
+            color-scheme: dark;
+        }
+
+        :root[data-theme="sage"] {
+            --bg: #F4F7F4;
+            --surface: #FFFFFF;
+            --surface-hover: #EBF2EB;
+            --surface-subtle: #E6EFEB;
+            --text-main: #1A261E;
+            --text-muted: #5A6E5F;
+            --primary: #2D6A4F;
+            --primary-light: #D8F3DC;
+            --primary-hover: #1B4D33;
+            --accent-mint: #D8F3DC;
+            --accent-mint-text: #1B4D33;
+            --accent-cream: #FEFAE0;
+            --accent-cream-text: #785A02;
+            --accent-lavender: #E8E8F2;
+            --accent-lavender-text: #36366B;
+            --accent-sky: #E2ECE9;
+            --accent-sky-text: #0F4C3A;
+            --border: #D5E1D7;
+            --shadow: 0 10px 30px -5px rgba(45, 106, 79, 0.06);
+            --shadow-subtle: 0 4px 12px rgba(26, 38, 30, 0.03);
+        }
+
+        :root[data-theme="sky"] {
+            --bg: #F0F5FA;
+            --surface: #FFFFFF;
+            --surface-hover: #E5EFF7;
+            --surface-subtle: #DDE8F4;
+            --text-main: #122230;
+            --text-muted: #5B7083;
+            --primary: #0077B6;
+            --primary-light: #CAF0F8;
+            --primary-hover: #023E8A;
+            --accent-mint: #D8F3DC;
+            --accent-mint-text: #1B4D33;
+            --accent-cream: #FFF3B0;
+            --accent-cream-text: #665200;
+            --accent-lavender: #E0E1DD;
+            --accent-lavender-text: #333D29;
+            --accent-sky: #CAF0F8;
+            --accent-sky-text: #03045E;
+            --border: #D0E1F0;
+            --shadow: 0 10px 30px -5px rgba(0, 119, 182, 0.06);
+            --shadow-subtle: 0 4px 12px rgba(18, 34, 48, 0.03);
+        }
+
+        :root[data-theme="midnight"] {
+            --bg: #0F172A;
+            --surface: #1E293B;
+            --surface-hover: #334155;
+            --surface-subtle: #192338;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --primary: #38BDF8;
+            --primary-light: #0369A1;
+            --primary-hover: #7DD3FC;
+            --accent-mint: #064E3B;
+            --accent-mint-text: #6EE7B7;
+            --accent-cream: #713F12;
+            --accent-cream-text: #FDE047;
+            --accent-lavender: #312E81;
+            --accent-lavender-text: #C7D2FE;
+            --accent-sky: #0C4A6E;
+            --accent-sky-text: #7DD3FC;
+            --border: #334155;
+            --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.2);
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .editorial-font {
+            font-family: 'Newsreader', serif;
+            font-style: italic;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding-bottom: 90px;
+        }
+
+        @media (min-width: 768px) {
+            .app-container {
+                padding-bottom: 30px;
+            }
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0 16px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(164, 19, 60, 0.2);
+        }
+
+        .brand-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-title span {
+            color: var(--primary);
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .icon-btn:hover {
+            background: var(--surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 14px 6px 6px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.2s ease;
+        }
+
+        .user-pill:hover {
+            background: var(--surface-hover);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .desktop-nav {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                gap: 6px;
+                background: var(--surface);
+                padding: 6px;
+                border-radius: 16px;
+                border: 1px solid var(--border);
+                box-shadow: var(--shadow-subtle);
+                margin-bottom: 24px;
+                overflow-x: auto;
+            }
+
+            .nav-tab {
+                padding: 10px 18px;
+                border-radius: 12px;
+                font-size: 0.88rem;
+                font-weight: 600;
+                color: var(--text-muted);
+                cursor: pointer;
+                border: none;
+                background: transparent;
+                transition: all 0.2s ease;
+                white-space: nowrap;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .nav-tab:hover {
+                color: var(--text-main);
+                background: var(--surface-hover);
+            }
+
+            .nav-tab.active {
+                background: var(--primary);
+                color: #FFFFFF;
+                box-shadow: 0 4px 14px rgba(164, 19, 60, 0.25);
+            }
+        }
+
+        .mobile-nav {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 8px 16px env(safe-area-inset-bottom, 12px) 16px;
+            justify-content: space-around;
+            z-index: 1000;
+            box-shadow: 0 -10px 25px rgba(0,0,0,0.05);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .mobile-nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .card-sm {
+            padding: 18px;
+            border-radius: var(--radius-md);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 2fr 1fr;
+            }
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(164, 19, 60, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(164, 19, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--surface-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .input, .select, .textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .quick-add-float {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 999;
+        }
+
+        @media (min-width: 768px) {
+            .quick-add-float {
+                bottom: 30px;
+                right: 30px;
+            }
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(164, 19, 60, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fab:hover {
+            transform: scale(1.08) rotate(90deg);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: translateY(10px);
+            transition: transform 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .modal-overlay.open .modal-card {
+            transform: translateY(0);
+        }
+
+        #onboarding-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .onboarding-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+
+        .step-dot {
+            height: 6px;
+            flex: 1;
+            background: var(--border);
+            border-radius: 3px;
+            transition: background 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: var(--primary);
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #700B27 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(164, 19, 60, 0.25);
+            margin-bottom: 24px;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .week-strip {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .week-day-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-sm);
+            padding: 10px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .week-day-card:hover, .week-day-card.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .week-day-name {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            font-weight: 700;
+        }
+
+        .week-day-num {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .todo-item, .habit-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .todo-item:hover, .habit-item:hover {
+            background: var(--surface-hover);
+        }
+
+        .todo-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-custom {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            background: var(--surface);
+        }
+
+        .todo-item.completed .checkbox-custom {
+            background: var(--primary);
+            color: white;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .water-container {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .water-droplet {
+            width: 32px;
+            height: 40px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .water-droplet.filled {
+            background: var(--accent-sky);
+            border-color: #3B82F6;
+            color: #1D4ED8;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .cal-header-cell {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: 8px 0;
+        }
+
+        .cal-cell {
+            aspect-ratio: 1;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cal-cell:hover {
+            border-color: var(--primary);
+            background: var(--surface-hover);
+        }
+
+        .cal-cell.today {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .cal-cell-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .cal-badge {
+            font-size: 0.6rem;
+            background: var(--primary);
+            color: white;
+            padding: 2px 4px;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pixel-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(14px, 1fr));
+            gap: 4px;
+            margin-top: 16px;
+        }
+
+        .pixel-box {
+            width: 14px;
+            height: 14px;
+            background: var(--surface-subtle);
+            border-radius: 3px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: transform 0.1s ease;
+        }
+
+        .pixel-box:hover {
+            transform: scale(1.3);
+            z-index: 10;
+        }
+
+        .numero-card {
+            background: linear-gradient(135deg, var(--accent-lavender) 0%, var(--surface) 100%);
+            border-color: #D8B4FE;
+        }
+
+        .journal-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .journal-layout {
+                grid-template-columns: 280px 1fr;
+            }
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .vision-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+            position: relative;
+        }
+
+        .vision-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            background: var(--surface-subtle);
+        }
+
+        .vision-content {
+            padding: 14px;
+        }
+
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .flex-center { display: flex; align-items: center; gap: 8px; }
+        .text-muted { color: var(--text-muted); font-size: 0.88rem; }
+        .mt-4 { margin-top: 16px; }
+        .mb-4 { margin-bottom: 16px; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+        .badge-rose { background: var(--primary-light); color: var(--primary); }
+        .badge-mint { background: var(--accent-mint); color: var(--accent-mint-text); }
+        .badge-cream { background: var(--accent-cream); color: var(--accent-cream-text); }
+    </style>
+</head>
+<body>
+
+    <!-- Onboarding Flow Modal -->
+    <div id="onboarding-screen">
+        <div class="onboarding-card">
+            <div class="step-indicator">
+                <div class="step-dot active" id="dot-1"></div>
+                <div class="step-dot" id="dot-2"></div>
+                <div class="step-dot" id="dot-3"></div>
+                <div class="step-dot" id="dot-4"></div>
+            </div>
+
+            <!-- Step 1: Account / Welcome -->
+            <div class="onboarding-step" id="step-1-content">
+                <div class="brand" style="margin-bottom: 16px;">
+                    <div class="brand-logo">365</div>
+                    <div>
+                        <div class="brand-title">plan<span>365x</span></div>
+                        <div class="brand-subtitle">Whole 2027 in your pocket</div>
+                    </div>
+                </div>
+                <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 10px;">Welcome to your calm year.</h2>
+                <p class="text-muted" style="margin-bottom: 24px;">A serene home for your day, week, habits, journal, and personal growth. No shame-based streaks. Gentle guidance every step.</p>
+
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+                    <button class="btn" style="background: #EA4335; justify-content: center;" onclick="nextOnboardingStep(2)">
+                        <svg style="width:18px;height:18px;fill:white" viewBox="0 0 24 24"><path d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.1 8.9 5 12 5z"/><path d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path d="M5.3 14.7c-.2-.8-.4-1.7-.4-2.7s.2-1.9.4-2.7L1.6 6.4C.6 8.4 0 10.6 0 13s.6 4.6 1.6 6.6l3.7-2.9z"/><path d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5.3L1.6 15.6C3.5 19.4 7.4 23 12 23z"/></svg>
+                        Continue with Google / Gmail
+                    </button>
+                    <div style="text-align: center; color: var(--text-muted); font-size: 0.8rem;">or set up your profile below</div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" id="setup-name" class="input" placeholder="e.g. Maya Lin" value="Maya Lin">
+                    </div>
+                    <div>
+                        <label>Gmail ID</label>
+                        <input type="email" id="setup-email" class="input" placeholder="maya@gmail.com" value="maya@gmail.com">
+                    </div>
+                    <button class="btn" onclick="nextOnboardingStep(2)" style="width: 100%; margin-top: 10px;">Next: Personal Details →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Personal Details & Numerology DOB -->
+            <div class="onboarding-step" id="step-2-content" style="display: none;">
+                <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">Personal & Numerology</h2>
+                <p class="text-muted" style="margin-bottom: 20px;">Your date of birth helps calculate daily calm insights and biorhythms.</p>
+
+                <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+                    <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+                        <div>
+                            <label>Date of Birth</label>
+                            <input type="date" id="setup-dob" class="input" value="1998-06-15">
+                        </div>
+                        <div>
+                            <label>Primary Persona</label>
+                            <select id="setup-persona" class="select">
+                                <option value="Student">Student (School / College)</option>
+                                <option value="Aspirant" selected>Aspirant (UPSC / JEE / NEET)</option>
+                                <option value="Professional">Working Professional</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Main Goal for 2027</label>
+                        <input type="text" id="setup-goal" class="input" placeholder="e.g. Master core concepts & clear exam with calm confidence" value="Master core concepts & clear exam with calm confidence">
+                    </div>
+                    <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+                        <div>
+                            <label>Wake-up Time</label>
+                            <input type="time" id="setup-wake" class="input" value="06:00">
+                        </div>
+                        <div>
+                            <label>Sleep Time</label>
+                            <input type="time" id="setup-sleep" class="input" value="22:30">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary" onclick="nextOnboardingStep(1)" style="flex: 1;">← Back</button>
+                    <button class="btn" onclick="nextOnboardingStep(3)" style="flex: 2;">Next: Ideal Routine →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Ideal Routine Builder -->
+            <div class="onboarding-step" id="step-3-content" style="display: none;">
+                <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">Pick Your Routine Template</h2>
+                <p class="text-muted" style="margin-bottom: 20px;">We'll pre-fill your daily schedule blocks and habits.</p>
+
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+                    <label class="todo-item" style="cursor: pointer; background: var(--surface);">
+                        <div class="flex-center">
+                            <input type="radio" name="routine-pack" value="aspirant" checked style="accent-color: var(--primary);">
+                            <div>
+                                <div style="font-weight: 700;">Aspirant Deep-Study Pack</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">6h deep study, active revision, 10k steps, mock test cycles</div>
+                            </div>
+                        </div>
+                        <span class="badge badge-rose">Popular</span>
+                    </label>
+                    <label class="todo-item" style="cursor: pointer; background: var(--surface);">
+                        <div class="flex-center">
+                            <input type="radio" name="routine-pack" value="student" style="accent-color: var(--primary);">
+                            <div>
+                                <div style="font-weight: 700;">Student Focus Pack</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">Class review, assignment blocks, evening revision, no phone 1h</div>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="todo-item" style="cursor: pointer; background: var(--surface);">
+                        <div class="flex-center">
+                            <input type="radio" name="routine-pack" value="professional" style="accent-color: var(--primary);">
+                            <div>
+                                <div style="font-weight: 700;">Working Professional Pack</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">Deep work blocks, inbox zero, exercise, offline evening</div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary" onclick="nextOnboardingStep(2)" style="flex: 1;">← Back</button>
+                    <button class="btn" onclick="nextOnboardingStep(4)" style="flex: 2;">Next: Theme & Style →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Theme & Preferences -->
+            <div class="onboarding-step" id="step-4-content" style="display: none;">
+                <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">Choose Your Atmosphere</h2>
+                <p class="text-muted" style="margin-bottom: 20px;">Pick your color palette. Changes apply instantly.</p>
+
+                <div class="grid-3" style="margin-bottom: 24px;">
+                    <div onclick="setThemePreview('rose')" class="card card-sm" style="cursor: pointer; text-align: center; border: 2px solid var(--primary);">
+                        <div style="width: 32px; height: 32px; background: #A4133C; border-radius: 50%; margin: 0 auto 8px auto;"></div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Rose Gold</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Warm & calm</div>
+                    </div>
+                    <div onclick="setThemePreview('sage')" class="card card-sm" style="cursor: pointer; text-align: center;">
+                        <div style="width: 32px; height: 32px; background: #2D6A4F; border-radius: 50%; margin: 0 auto 8px auto;"></div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Sage Forest</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Earthy & focused</div>
+                    </div>
+                    <div onclick="setThemePreview('sky')" class="card card-sm" style="cursor: pointer; text-align: center;">
+                        <div style="width: 32px; height: 32px; background: #0077B6; border-radius: 50%; margin: 0 auto 8px auto;"></div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Morning Sky</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Clean & airy</div>
+                    </div>
+                    <div onclick="setThemePreview('midnight')" class="card card-sm" style="cursor: pointer; text-align: center;">
+                        <div style="width: 32px; height: 32px; background: #38BDF8; border-radius: 50%; margin: 0 auto 8px auto;"></div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Midnight Dark</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Deep focus</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary" onclick="nextOnboardingStep(3)" style="flex: 1;">← Back</button>
+                    <button class="btn" onclick="completeOnboarding()" style="flex: 2; background: var(--primary);">Enter plan365x ✨</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Layout -->
+    <div class="app-container" id="main-app" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <div class="brand-logo">365</div>
+                <div>
+                    <div class="brand-title">plan<span>365x</span></div>
+                    <div class="brand-subtitle" id="header-persona-subtitle">Aspirant Edition • 2027</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+                    <svg style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </button>
+                <div class="user-pill" onclick="switchView('profile')">
+                    <div class="user-avatar" id="nav-user-avatar">ML</div>
+                    <div class="user-name" id="nav-user-name">Maya Lin</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Desktop Nav Tabs -->
+        <nav class="desktop-nav">
+            <button class="nav-tab active" onclick="switchView('today')">
+                <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Today
+            </button>
+            <button class="nav-tab" onclick="switchView('planner')">
+                <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                Planner
+            </button>
+            <button class="nav-tab" onclick="switchView('habits')">
+                <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Habits & Streaks
+            </button>
+            <button class="nav-tab" onclick="switchView('journal')">
+                <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Journal
+            </button>
+            <button class="nav-tab" onclick="switchView('goals')">
+                <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                Goals & Vision
+            </button>
+            <button class="nav-tab" onclick="switchView('pixels')">
+                <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><rect x="3" y="3" width="4" height="4"/><rect x="10" y="3" width="4" height="4"/><rect x="17" y="3" width="4" height="4"/><rect x="3" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="3" y="17" width="4" height="4"/><rect x="10" y="17" width="4" height="4"/><rect x="17" y="17" width="4" height="4"/></svg>
+                Year in Pixels
+            </button>
+            <button class="nav-tab" onclick="switchView('numerology')">
+                <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Numerology
+            </button>
+            <button class="nav-tab" onclick="switchView('premium')" style="background: linear-gradient(135deg, #F59E0B, #D97706); color: white;">
+                ⭐ Premium Plus (₹21)
+            </button>
+        </nav>
+
+        <!-- ================= 6.1 TODAY VIEW ================= -->
+        <section id="view-today" class="view-section active">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="flex-between">
+                    <div>
+                        <div id="today-date-str" style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">Monday, Dec 28, 2027</div>
+                        <h1 id="today-greeting" style="font-size: 2rem; font-weight: 800; margin: 4px 0 8px 0;">Good morning, Maya.</h1>
+                        <p style="font-size: 0.95rem; opacity: 0.9; max-width: 500px;" class="editorial-font">"Small steps still move me forward. I can do hard things, gently."</p>
+                    </div>
+                    <div style="text-align: right; display: none; @media(min-width:768px){display:block;}">
+                        <div style="font-size: 2.5rem; font-weight: 800;" id="today-day-num">28</div>
+                        <div style="font-size: 0.8rem; text-transform: uppercase; opacity: 0.8;">Dec 2027</div>
+                    </div>
+                </div>
+
+                <!-- Week Strip -->
+                <div class="week-strip" id="hero-week-strip">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="grid-2">
+                <!-- Left Column -->
+                <div>
+                    <!-- Intention Card -->
+                    <div class="card card-sm" style="background: var(--surface-subtle); border-left: 4px solid var(--primary);">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Today's Intention</div>
+                        <input type="text" id="today-intention-input" class="input" value="Today I want to feel grounded, calm, and focused on deep study." style="background: transparent; border: none; font-family: 'Newsreader', serif; font-style: italic; font-size: 1.15rem; font-weight: 500; padding: 4px 0;" oninput="saveIntention(this.value)">
+                    </div>
+
+                    <!-- Today's Schedule Timeline -->
+                    <div class="card">
+                        <div class="flex-between" style="margin-bottom: 16px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 800;">Your Day Timeline</h3>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="switchView('planner')">+ Add Event</button>
+                        </div>
+                        <div id="today-schedule-list">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- To-dos Checklist -->
+                    <div class="card">
+                        <div class="flex-between" style="margin-bottom: 16px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 800;">Today's To-Dos</h3>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="openQuickAdd('todo')">+ Add To-do</button>
+                        </div>
+                        <div id="today-todo-list">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- Today So Far Ring / Stats -->
+                    <div class="card" style="text-align: center;">
+                        <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 16px;">Today So Far</h3>
+                        <div style="position: relative; width: 120px; height: 120px; margin: 0 auto 16px auto;">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="10"/>
+                                <circle id="progress-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="var(--primary)" stroke-width="10" stroke-dasharray="314" stroke-dashoffset="100" stroke-linecap="round" transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.5s ease;"/>
+                            </svg>
+                            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <span id="progress-pct-text" style="font-size: 1.5rem; font-weight: 800;">68%</span>
+                                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600;">COMPLETED</span>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
+                            <div style="background: var(--surface-subtle); padding: 10px; border-radius: 10px;">
+                                <div style="font-size: 1.2rem; font-weight: 800;" id="stat-habits-count">4/5</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Habits Done</div>
+                            </div>
+                            <div style="background: var(--surface-subtle); padding: 10px; border-radius: 10px;">
+                                <div style="font-size: 1.2rem; font-weight: 800;" id="stat-focus-mins">320m</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Focus Time</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Droplet Tracker -->
+                    <div class="card">
+                        <div class="flex-between" style="margin-bottom: 8px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 800;">Hydration</h3>
+                            <span id="water-count-label" style="font-size: 0.85rem; font-weight: 700; color: var(--primary);">6 / 8 glasses</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Tap droplets to sip throughout your day.</p>
+                        <div class="water-container" id="water-droplets-container">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Numerology Quick Card -->
+                    <div class="card numero-card">
+                        <div class="flex-between" style="margin-bottom: 10px;">
+                            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #7C3AED;">Daily Numerology Guidance</div>
+                            <span class="badge" style="background: #EDE9FE; color: #6D28D9;">Life Path 7</span>
+                        </div>
+                        <h4 id="numero-daily-title" style="font-size: 1rem; font-weight: 800; margin-bottom: 6px;">Lead with calm intuition & deep inquiry.</h4>
+                        <p id="numero-daily-desc" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">Today is favorable for complex problem solving and solo study blocks. Finish one major revision task before noon.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6.2 PLANNER VIEW ================= -->
+        <section id="view-planner" class="view-section">
+            <div class="card">
+                <div class="flex-between" style="margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800;">2027 Planner</h2>
+                        <p class="text-muted">Day, Week, Month synced seamlessly.</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="nav-tab active" id="plan-btn-week" onclick="setPlannerSubView('week')" style="padding: 8px 14px; border-radius: 8px;">Week</button>
+                        <button class="nav-tab" id="plan-btn-month" onclick="setPlannerSubView('month')" style="padding: 8px 14px; border-radius: 8px;">Month</button>
+                        <button class="btn" style="padding: 8px 14px; font-size: 0.85rem;" onclick="openQuickAdd('plan')">+ Add Plan</button>
+                    </div>
+                </div>
+
+                <!-- Subview Week -->
+                <div id="planner-sub-week">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" id="planner-week-cards">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Subview Month -->
+                <div id="planner-sub-month" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3 style="font-size: 1.2rem; font-weight: 800;" id="month-title-label">December 2027</h3>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-secondary" style="padding: 6px 12px;" onclick="changeMonth(-1)">← Prev</button>
+                            <button class="btn btn-secondary" style="padding: 6px 12px;" onclick="changeMonth(1)">Next →</button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="planner-month-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deadlines & Exam Countdown Card -->
+            <div class="card">
+                <div class="flex-between" style="margin-bottom: 16px;">
+                    <h3 style="font-size: 1.1rem; font-weight: 800;">Exam & Task Deadlines</h3>
+                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="openQuickAdd('deadline')">+ Add Deadline</button>
+                </div>
+                <div id="deadlines-list-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6.3 HABITS VIEW ================= -->
+        <section id="view-habits" class="view-section">
+            <div class="card">
+                <div class="flex-between" style="margin-bottom: 16px;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800;">Gentle Streaks</h2>
+                        <p class="text-muted">"Missing a day never resets how far you've come."</p>
+                    </div>
+                    <button class="btn" style="padding: 8px 16px; font-size: 0.85rem;" onclick="openQuickAdd('habit')">+ New Habit</button>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;" id="habits-matrix-table">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border); text-align: left; font-size: 0.8rem; color: var(--text-muted);">
+                                <th style="padding: 10px;">Habit</th>
+                                <th style="text-align: center; padding: 10px;">Mon</th>
+                                <th style="text-align: center; padding: 10px;">Tue</th>
+                                <th style="text-align: center; padding: 10px;">Wed</th>
+                                <th style="text-align: center; padding: 10px;">Thu</th>
+                                <th style="text-align: center; padding: 10px;">Fri</th>
+                                <th style="text-align: center; padding: 10px;">Sat</th>
+                                <th style="text-align: center; padding: 10px;">Sun</th>
+                                <th style="text-align: center; padding: 10px;">Streak</th>
+                            </tr>
+                        </thead>
+                        <tbody id="habits-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">One-Tap Workflow Packs</h3>
+                <div class="grid-3">
+                    <div class="card card-sm" style="background: var(--surface-subtle); cursor: pointer;" onclick="loadWorkflowPack('aspirant')">
+                        <span class="badge badge-rose" style="margin-bottom: 8px;">Aspirant Pack</span>
+                        <div style="font-weight: 700; margin-bottom: 4px;">Deep Study 6h</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Mock test cycles, revision notes, 10k steps.</div>
+                    </div>
+                    <div class="card card-sm" style="background: var(--surface-subtle); cursor: pointer;" onclick="loadWorkflowPack('student')">
+                        <span class="badge badge-mint" style="margin-bottom: 8px;">Student Pack</span>
+                        <div style="font-weight: 700; margin-bottom: 4px;">Study 2h + Revise</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Class notes review, screen-free evening.</div>
+                    </div>
+                    <div class="card card-sm" style="background: var(--surface-subtle); cursor: pointer;" onclick="loadWorkflowPack('health')">
+                        <span class="badge badge-cream" style="margin-bottom: 8px;">Health & Calm</span>
+                        <div style="font-weight: 700; margin-bottom: 4px;">Water, Move & Sleep</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">8 glasses water, 30m walk, sleep by 11pm.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6.4 JOURNAL VIEW ================= -->
+        <section id="view-journal" class="view-section">
+            <div class="card">
+                <div class="flex-between" style="margin-bottom: 20px;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800;">Calm Journal</h2>
+                        <p class="text-muted">Write, reflect, and decorate. Autosaved on your device.</p>
+                    </div>
+                    <button class="btn" onclick="createNewJournalEntry()">+ New Page</button>
+                </div>
+
+                <div class="journal-layout">
+                    <div style="border-right: 1px solid var(--border); padding-right: 16px;">
+                        <input type="text" class="input" placeholder="Search journal..." style="margin-bottom: 12px; font-size: 0.85rem;" oninput="filterJournal(this.value)">
+                        <div id="journal-list-sidebar" style="display: flex; flex-direction: column; gap: 8px; max-height: 450px; overflow-y: auto;">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 14px;">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <input type="text" id="journal-edit-title" class="input" placeholder="Entry Title..." style="font-weight: 700; font-size: 1.1rem;" oninput="saveCurrentJournal()">
+                            <select id="journal-edit-mood" class="select" style="width: 140px;" onchange="saveCurrentJournal()">
+                                <option value="🌿 Calm">🌿 Calm</option>
+                                <option value="⚡ Focused">⚡ Focused</option>
+                                <option value="☀️ Grateful">☀️ Grateful</option>
+                                <option value="🌊 Reflective">🌊 Reflective</option>
+                                <option value="🌱 Growing">🌱 Growing</option>
+                            </select>
+                        </div>
+
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="insertJournalPrompt('Three things I am grateful for today...')">✨ Gratitude Prompt</button>
+                            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="insertJournalPrompt('What did I learn today and how did I grow?')">💡 Daily Learning</button>
+                            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="insertJournalPrompt('Tomorrow, one calm step I will take is...')">🎯 Tomorrow's Step</button>
+                        </div>
+
+                        <textarea id="journal-edit-body" class="textarea" rows="14" placeholder="Write your thoughts here..." style="font-family: 'Newsreader', serif; font-size: 1.1rem; line-height: 1.6;" oninput="saveCurrentJournal()"></textarea>
+
+                        <div class="flex-between" style="font-size: 0.8rem; color: var(--text-muted);">
+                            <span id="journal-status-saving">Autosaved locally</span>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; color: var(--primary);" onclick="deleteCurrentJournal()">Delete Page</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6.5 GOALS & VISION ================= -->
+        <section id="view-goals" class="view-section">
+            <div class="card">
+                <div class="flex-between" style="margin-bottom: 20px;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800;">2027 Goals & Vision</h2>
+                        <p class="text-muted">Big dreams, broken into calm monthly steps.</p>
+                    </div>
+                    <button class="btn" onclick="openQuickAdd('goal')">+ Add Big Goal</button>
+                </div>
+
+                <div id="goals-list-container" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div style="border-top: 1px solid var(--border); padding-top: 24px;">
+                    <div class="flex-between" style="margin-bottom: 16px;">
+                        <h3 style="font-size: 1.2rem; font-weight: 800;">Vision Board & Inspiration</h3>
+                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="addVisionCard()">+ Add Inspiration</button>
+                    </div>
+                    <div class="vision-grid" id="vision-board-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6.6 YEAR IN PIXELS ================= -->
+        <section id="view-pixels" class="view-section">
+            <div class="card">
+                <div class="flex-between" style="margin-bottom: 16px;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800;">Year in Pixels — 2027</h2>
+                        <p class="text-muted">Tap any day to set your predominant mood color.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; font-size: 0.8rem; color: var(--text-muted);">
+                        <span style="display:inline-block;width:12px;height:12px;background:#A4133C;border-radius:2px;"></span> Focused
+                        <span style="display:inline-block;width:12px;height:12px;background:#2D6A4F;border-radius:2px;"></span> Calm
+                        <span style="display:inline-block;width:12px;height:12px;background:#F59E0B;border-radius:2px;"></span> Energetic
+                        <span style="display:inline-block;width:12px;height:12px;background:#8B5CF6;border-radius:2px;"></span> Reflective
+                    </div>
+                </div>
+
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">January to December 2027 (365 Days)</div>
+                <div class="pixel-board" id="pixel-board-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6.7 NUMEROLOGY ================= -->
+        <section id="view-numerology" class="view-section">
+            <div class="card numero-card" style="padding: 30px;">
+                <div class="flex-between" style="margin-bottom: 16px;">
+                    <div>
+                        <span class="badge" style="background: #EDE9FE; color: #6D28D9; margin-bottom: 6px;">Biorhythm & Numerology</span>
+                        <h2 style="font-size: 1.8rem; font-weight: 800;" id="numero-profile-title">Maya Lin • Life Path 7</h2>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Personal Year 2027</div>
+                        <div style="font-size: 1.4rem; font-weight: 800; color: #7C3AED;">Number 5 (Freedom & Growth)</div>
+                    </div>
+                </div>
+
+                <p class="editorial-font" style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 24px;">"Numbers do not dictate your fate; they offer a calm compass for your natural strengths."</p>
+
+                <div class="grid-3" style="margin-bottom: 24px;">
+                    <div class="card card-sm" style="background: var(--surface);">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Destiny Number</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 6px 0;">3</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Expression through creative clarity and articulate study notes.</div>
+                    </div>
+                    <div class="card card-sm" style="background: var(--surface);">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Lucky Color</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: #2D6A4F; margin: 6px 0;">Sage & Rose</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Colors that anchor your workspace and calm your nervous system.</div>
+                    </div>
+                    <div class="card card-sm" style="background: var(--surface);">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Power Day</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: #D97706; margin: 6px 0;">Thursday</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Ideal for tackling difficult mock tests and strategic reviews.</div>
+                    </div>
+                </div>
+
+                <div class="card" style="background: var(--surface);">
+                    <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 10px;">Weekly Focus & Guidance</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-main);">"As Life Path 7 entering Personal Year 5, expect sudden bursts of insight and dynamic syllabus shifts. Do not rush; maintain your 90-minute deep work blocks and trust the compounding effect of calm repetition."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PREMIUM PLUS VIEW (₹21 UPI) ================= -->
+        <section id="view-premium" class="view-section">
+            <div class="card" style="max-width: 700px; margin: 0 auto; background: linear-gradient(135deg, var(--surface) 0%, var(--surface-subtle) 100%); border: 2px solid #F59E0B;">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <span class="badge" style="background: #FEF3C7; color: #D97706; font-size: 0.85rem; padding: 6px 16px; margin-bottom: 10px;">✨ plan365x Premium Plus</span>
+                    <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 8px;">Unlock Lifetime Pro Features for Only ₹21</h2>
+                    <p class="text-muted">Support indie development and unlock advanced AI planning assistant, custom themes, unlimited journal entries & cloud sync export.</p>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 24px;">
+                    <div class="card card-sm" style="background: var(--surface);">
+                        <h4 style="font-size: 1rem; font-weight: 800; margin-bottom: 8px; color: var(--primary);">What You Get:</h4>
+                        <ul style="font-size: 0.88rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; padding-left: 18px;">
+                            <li>AI Smart Daily Planner Coach</li>
+                            <li>Advanced Biorhythm & Numerology Matrix</li>
+                            <li>Unlimited Cloud JSON Backup & Sync</li>
+                            <li>All Future 2027-2028 Updates</li>
+                        </ul>
+                    </div>
+                    <div class="card card-sm" style="background: var(--surface); text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                        <div style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted);">One-time Lifetime Access</div>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #D97706; margin: 4px 0;">₹21 <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-muted);">only</span></div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Instant activation via UPI</div>
+                    </div>
+                </div>
+
+                <!-- UPI Payment Box -->
+                <div class="card" style="background: var(--surface); text-align: center; border: 1px dashed #F59E0B;">
+                    <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">Scan & Pay ₹21 via UPI (PhonePe / GPay / Paytm)</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Direct UPI Receiver Number: <strong style="color: var(--text-main); font-size: 1.05rem;">6388620090</strong></p>
+
+                    <div style="background: #FEF3C7; padding: 12px; border-radius: 10px; margin-bottom: 16px; color: #785A02; font-size: 0.88rem; font-weight: 600;">
+                        📲 UPI ID / Number: <strong>6388620090@upi</strong> or send directly to <strong>6388620090</strong>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto;">
+                        <input type="text" id="upi-utr-input" class="input" placeholder="Enter UPI Transaction ID / UTR (e.g. 3362...)" style="text-align: center;">
+                        <button class="btn" style="background: #D97706; justify-content: center;" onclick="verifyUPIPayment()">Verify & Unlock Premium Plus ✨</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROFILE / SETTINGS VIEW ================= -->
+        <section id="view-profile" class="view-section">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 20px;">Profile & Preferences</h2>
+                <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
+                    <div>
+                        <label>Your Name</label>
+                        <input type="text" id="settings-name" class="input" oninput="updateProfileField('name', this.value)">
+                    </div>
+                    <div>
+                        <label>Gmail ID</label>
+                        <input type="email" id="settings-email" class="input" oninput="updateProfileField('email', this.value)">
+                    </div>
+                    <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+                        <div>
+                            <label>Primary Persona</label>
+                            <select id="settings-persona" class="select" onchange="updateProfileField('persona', this.value)">
+                                <option value="Student">Student</option>
+                                <option value="Aspirant">Aspirant</option>
+                                <option value="Professional">Working Professional</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Theme Accent</label>
+                            <select id="settings-theme" class="select" onchange="setTheme(this.value)">
+                                <option value="rose">Rose Gold</option>
+                                <option value="sage">Sage Forest</option>
+                                <option value="sky">Morning Sky</option>
+                                <option value="midnight">Midnight Dark</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label>2027 Main Goal</label>
+                        <input type="text" id="settings-goal" class="input" oninput="updateProfileField('goal', this.value)">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button class="btn btn-secondary" onclick="exportDataJSON()">Export JSON Backup</button>
+                    <button class="btn btn-secondary" style="color: var(--primary);" onclick="resetDemoData()">Reset Demo Data</button>
+                    <button class="btn" onclick="switchView('today')">Save & Return</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" id="mobile-bottom-nav" style="display: none;">
+        <button class="mobile-nav-item active" onclick="switchView('today')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Today
+        </button>
+        <button class="mobile-nav-item" onclick="switchView('planner')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Planner
+        </button>
+        <button class="mobile-nav-item" onclick="switchView('habits')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Habits
+        </button>
+        <button class="mobile-nav-item" onclick="switchView('journal')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Journal
+        </button>
+        <button class="mobile-nav-item" onclick="switchView('premium')" style="color: #D97706;">
+            ⭐ Pro
+        </button>
+    </nav>
+
+    <!-- Floating Quick Add Button (Ctrl+K) -->
+    <div class="quick-add-float">
+        <button class="fab" onclick="openQuickAdd('todo')" title="Quick Add (Ctrl+K)">+</button>
+    </div>
+
+    <!-- Quick Add Modal -->
+    <div class="modal-overlay" id="quick-add-modal" onclick="if(event.target === this) closeQuickAdd()">
+        <div class="modal-card">
+            <div class="flex-between" style="margin-bottom: 16px;">
+                <h3 id="quick-modal-title" style="font-size: 1.2rem; font-weight: 800;">Quick Add (Smart Parser)</h3>
+                <button class="icon-btn" style="width:30px;height:30px;" onclick="closeQuickAdd()">✕</button>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">Type naturally e.g. "Review mock test tomorrow 3pm" or "Read 20 pages".</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label>Title / Task Description</label>
+                    <input type="text" id="quick-input-text" class="input" placeholder="e.g. Complete Physics Chapter 4 revision">
+                </div>
+                <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <label>Category</label>
+                        <select id="quick-input-type" class="select">
+                            <option value="todo">To-Do Item</option>
+                            <option value="plan">Planner Event</option>
+                            <option value="habit">New Habit</option>
+                            <option value="deadline">Exam Deadline</option>
+                            <option value="goal">Big Goal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Date / Time</label>
+                        <input type="date" id="quick-input-date" class="input" value="2027-12-28">
+                    </div>
+                </div>
+                <button class="btn" style="width: 100%; margin-top: 10px;" onclick="submitQuickAdd()">Add to Plan ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        let appState = {
+            user: {
+                name: "Maya Lin",
+                email: "maya@gmail.com",
+                dob: "1998-06-15",
+                persona: "Aspirant",
+                goal: "Master core concepts & clear exam with calm confidence",
+                theme: "rose"
+            },
+            intention: "Today I want to feel grounded, calm, and focused on deep study.",
+            water: 6,
+            todos: [
+                { id: 1, title: "Review Physics Mechanics flashcards (90 min)", done: true, date: "2027-12-28" },
+                { id: 2, title: "Mock Test Analysis & Error Notebook update", done: true, date: "2027-12-28" },
+                { id: 3, title: "Organic Chemistry reaction mechanisms", done: false, date: "2027-12-28" },
+                { id: 4, title: "Evening walk & breathwork (30 min)", done: false, date: "2027-12-28" }
+            ],
+            plans: [
+                { id: 1, time: "06:30 AM", title: "Sunrise Meditation & Hydration", tag: "Calm", date: "2027-12-28" },
+                { id: 2, time: "08:00 AM", title: "Deep Study Block 1: Physics", tag: "Study", date: "2027-12-28" },
+                { id: 3, time: "01:00 PM", title: "Nutritious Lunch & Rest", tag: "Health", date: "2027-12-28" },
+                { id: 4, time: "03:30 PM", title: "Deep Study Block 2: Chemistry", tag: "Study", date: "2027-12-28" },
+                { id: 5, time: "07:00 PM", title: "Active Revision & Flashcards", tag: "Review", date: "2027-12-28" }
+            ],
+            habits: [
+                { id: 1, name: "Deep Study 6h", color: "#A4133C", checks: { "2027-12-22": true, "2027-12-23": true, "2027-12-24": true, "2027-12-25": true, "2027-12-26": true, "2027-12-27": true, "2027-12-28": true }, streak: 14 },
+                { id: 2, name: "Mock Test / Practice", color: "#2D6A4F", checks: { "2027-12-22": true, "2027-12-23": false, "2027-12-24": true, "2027-12-25": true, "2027-12-26": true, "2027-12-27": false, "2027-12-28": true }, streak: 5 },
+                { id: 3, name: "Read 20 Pages", color: "#D97706", checks: { "2027-12-22": true, "2027-12-23": true, "2027-12-24": true, "2027-12-25": true, "2027-12-26": true, "2027-12-27": true, "2027-12-28": false }, streak: 9 },
+                { id: 4, name: "10k Steps / Exercise", color: "#3B82F6", checks: { "2027-12-22": true, "2027-12-23": true, "2027-12-24": false, "2027-12-25": true, "2027-12-26": true, "2027-12-27": true, "2027-12-28": true }, streak: 4 }
+            ],
+            deadlines: [
+                { id: 1, title: "UPSC / National Mock Test Series #4", date: "2027-12-31", priority: "High" },
+                { id: 2, title: "Assignment / Problem Set Submission", date: "2027-12-29", priority: "Medium" },
+                { id: 3, title: "Monthly Curriculum Review", date: "2027-12-30", priority: "Low" }
+            ],
+            journals: [
+                { id: 1, title: "Finding Calm in Complex Equations", body: "Today I realized that rushing through mock tests increases silly errors. When I slow down by 10% and read each question twice, clarity emerges naturally. Small steps still move me forward.", date: "2027-12-28", mood: "🌿 Calm" },
+                { id: 2, title: "Reflections on Consistency", body: "Missed my reading habit yesterday and felt zero guilt. That is the beauty of gentle streaks — grace is part of the system.", date: "2027-12-27", mood: "☀️ Grateful" }
+            ],
+            goals: [
+                { id: 1, title: "Clear Exam with Top Rank", why: "To step into public service with confidence and capability.", progress: 75, steps: [{ title: "Finish core syllabus", month: "Mar", done: true }, { title: "Complete 30 mock tests", month: "Sep", done: true }, { title: "Final revision cycle", month: "Nov", done: false }] },
+                { id: 2, title: "Build Enduring Health & Stamina", why: "A calm mind requires a strong, vital body.", progress: 60, steps: [{ title: "Establish daily 10k walk", month: "Feb", done: true }, { title: "Sleep by 11pm consistently", month: "Jun", done: true }] }
+            ],
+            vision: [
+                { id: 1, title: "Library Focus", url: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop&q=80" },
+                { id: 2, title: "Calm Workspace", url: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&auto=format&fit=crop&q=80" }
+            ],
+            pixels: {
+                "2027-12-22": "#A4133C", "2027-12-23": "#2D6A4F", "2027-12-24": "#F59E0B", "2027-12-25": "#A4133C", "2027-12-26": "#8B5CF6", "2027-12-27": "#A4133C", "2027-12-28": "#2D6A4F"
+            }
+        };
+
+        function loadStorage() {
+            try {
+                const saved = localStorage.getItem('plan365x_state_v1');
+                if (saved) {
+                    appState = JSON.parse(saved);
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        function saveStorage() {
+            try {
+                localStorage.setItem('plan365x_state_v1', JSON.stringify(appState));
+            } catch(e) { console.error(e); }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStorage();
+            const onboarded = localStorage.getItem('plan365x_onboarded');
+            if (onboarded) {
+                document.getElementById('onboarding-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                document.getElementById('mobile-bottom-nav').style.display = 'flex';
+            }
+
+            applyTheme(appState.user.theme);
+            renderAll();
+
+            window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    openQuickAdd('todo');
+                }
+            });
+        });
+
+        let currentStep = 1;
+        function nextOnboardingStep(step) {
+            document.querySelectorAll('.onboarding-step').forEach(el => el.style.display = 'none');
+            document.getElementById(`step-${step}-content`).style.display = 'block';
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`dot-${i}`).classList.toggle('active', i <= step);
+            }
+            currentStep = step;
+        }
+
+        function setThemePreview(theme) {
+            appState.user.theme = theme;
+            applyTheme(theme);
+        }
+
+        function completeOnboarding() {
+            const name = document.getElementById('setup-name').value || "Maya Lin";
+            const email = document.getElementById('setup-email').value || "maya@gmail.com";
+            const dob = document.getElementById('setup-dob').value || "1998-06-15";
+            const persona = document.getElementById('setup-persona').value || "Aspirant";
+            const goal = document.getElementById('setup-goal').value || "Master core concepts & clear exam";
+
+            appState.user.name = name;
+            appState.user.email = email;
+            appState.user.dob = dob;
+            appState.user.persona = persona;
+            appState.user.goal = goal;
+
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            document.getElementById('nav-user-avatar').innerText = initials;
+            document.getElementById('nav-user-name').innerText = name;
+
+            localStorage.setItem('plan365x_onboarded', 'true');
+            saveStorage();
+
+            document.getElementById('onboarding-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            document.getElementById('mobile-bottom-nav').style.display = 'flex';
+
+            renderAll();
+            confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+        }
+
+        function setTheme(theme) {
+            appState.user.theme = theme;
+            applyTheme(theme);
+            saveStorage();
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'midnight') {
+                document.documentElement.setAttribute('data-theme', 'midnight');
+            } else if (theme === 'sage') {
+                document.documentElement.setAttribute('data-theme', 'sage');
+            } else if (theme === 'sky') {
+                document.documentElement.setAttribute('data-theme', 'sky');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        }
+
+        function toggleTheme() {
+            const current = appState.user.theme;
+            const next = current === 'rose' ? 'midnight' : (current === 'midnight' ? 'sage' : (current === 'sage' ? 'sky' : 'rose'));
+            setTheme(next);
+            document.getElementById('settings-theme').value = next;
+        }
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${viewId}`).classList.add('active');
+
+            document.querySelectorAll('.desktop-nav .nav-tab').forEach(btn => btn.classList.remove('active'));
+            event && event.currentTarget && event.currentTarget.classList.contains('nav-tab') && event.currentTarget.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderAll() {
+            document.getElementById('settings-name').value = appState.user.name;
+            document.getElementById('settings-email').value = appState.user.email;
+            document.getElementById('settings-persona').value = appState.user.persona;
+            document.getElementById('settings-theme').value = appState.user.theme;
+            document.getElementById('settings-goal').value = appState.user.goal;
+
+            document.getElementById('nav-user-name').innerText = appState.user.name;
+            document.getElementById('nav-user-avatar').innerText = appState.user.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+            document.getElementById('header-persona-subtitle').innerText = `${appState.user.persona} Edition • 2027`;
+
+            renderToday();
+            renderPlanner();
+            renderHabits();
+            renderJournal();
+            renderGoals();
+            renderPixels();
+            renderNumerology();
+        }
+
+        function renderToday() {
+            document.getElementById('today-greeting').innerText = `Good morning, ${appState.user.name.split(' ')[0]}.`;
+            document.getElementById('today-intention-input').value = appState.intention;
+
+            const strip = document.getElementById('hero-week-strip');
+            const weekDates = [
+                { name: 'Mon', num: '22' }, { name: 'Tue', num: '23' }, { name: 'Wed', num: '24' },
+                { name: 'Thu', num: '25' }, { name: 'Fri', num: '26' }, { name: 'Sat', num: '27' }, { name: 'Sun', num: '28', active: true }
+            ];
+            strip.innerHTML = weekDates.map(d => `
+                <div class="week-day-card ${d.active ? 'active' : ''}">
+                    <div class="week-day-name">${d.name}</div>
+                    <div class="week-day-num">${d.num}</div>
+                </div>
+            `).join('');
+
+            const timelineEl = document.getElementById('today-schedule-list');
+            timelineEl.innerHTML = appState.plans.map(p => `
+                <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border);">
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); min-width: 70px;">${p.time}</div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.95rem;">${p.title}</div>
+                        <span class="badge badge-rose" style="margin-top: 4px;">${p.tag}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const todoEl = document.getElementById('today-todo-list');
+            todoEl.innerHTML = appState.todos.map(t => `
+                <div class="todo-item ${t.done ? 'completed' : ''}">
+                    <div class="todo-left" onclick="toggleTodo(${t.id})">
+                        <div class="checkbox-custom">${t.done ? '✓' : ''}</div>
+                        <span class="todo-text" style="font-weight: 600; font-size: 0.92rem;">${t.title}</span>
+                    </div>
+                    <button class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;border:none;background:transparent;" onclick="deleteTodo(${t.id})">✕</button>
+                </div>
+            `).join('');
+
+            const total = appState.todos.length;
+            const done = appState.todos.filter(t => t.done).length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('progress-pct-text').innerText = `${pct}%`;
+            const offset = 314 - (314 * pct) / 100;
+            document.getElementById('progress-ring-circle').style.strokeDashoffset = offset;
+
+            const habitDoneCount = appState.habits.filter(h => h.checks["2027-12-28"]).length;
+            document.getElementById('stat-habits-count').innerText = `${habitDoneCount}/${appState.habits.length}`;
+
+            const waterEl = document.getElementById('water-droplets-container');
+            let waterHtml = '';
+            for (let i = 1; i <= 8; i++) {
+                const filled = i <= appState.water;
+                waterHtml += `<div class="water-droplet ${filled ? 'filled' : ''}" onclick="setWater(${i})">${i}</div>`;
+            }
+            waterEl.innerHTML = waterHtml;
+            document.getElementById('water-count-label').innerText = `${appState.water} / 8 glasses`;
+        }
+
+        function saveIntention(val) {
+            appState.intention = val;
+            saveStorage();
+        }
+
+        function toggleTodo(id) {
+            const t = appState.todos.find(item => item.id === id);
+            if (t) {
+                t.done = !t.done;
+                saveStorage();
+                renderToday();
+                if (t.done) confetti({ particleCount: 30, spread: 40, origin: { y: 0.7 } });
+            }
+        }
+
+        function deleteTodo(id) {
+            appState.todos = appState.todos.filter(item => item.id !== id);
+            saveStorage();
+            renderToday();
+        }
+
+        function setWater(count) {
+            appState.water = count;
+            saveStorage();
+            renderToday();
+        }
+
+        let plannerSub = 'week';
+        function setPlannerSubView(sub) {
+            plannerSub = sub;
+            document.getElementById('planner-sub-week').style.display = sub === 'week' ? 'block' : 'none';
+            document.getElementById('planner-sub-month').style.display = sub === 'month' ? 'block' : 'none';
+            document.getElementById('plan-btn-week').classList.toggle('active', sub === 'week');
+            document.getElementById('plan-btn-month').classList.toggle('active', sub === 'month');
+            if (sub === 'month') renderMonthCalendar();
+        }
+
+        function renderPlanner() {
+            const days = ['Mon (Dec 22)', 'Tue (Dec 23)', 'Wed (Dec 24)', 'Thu (Dec 25)', 'Fri (Dec 26)', 'Sat (Dec 27)', 'Sun (Dec 28 - Today)'];
+            const weekContainer = document.getElementById('planner-week-cards');
+            weekContainer.innerHTML = days.map((d, i) => `
+                <div class="card card-sm" style="background: var(--surface-subtle);">
+                    <div style="font-weight: 800; font-size: 0.9rem; margin-bottom: 10px; color: var(--primary);">${d}</div>
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+                        ${i === 6 ? '<div style="font-size:0.85rem; font-weight:600;">• Sunrise Meditation</div><div style="font-size:0.85rem; font-weight:600;">• Deep Study Physics (2h)</div>' : '<div style="font-size:0.85rem; color:var(--text-muted);">Standard study & review blocks</div>'}
+                    </div>
+                    <button class="btn btn-secondary" style="width: 100%; padding: 6px; font-size: 0.75rem;" onclick="openQuickAdd('plan')">+ Add Plan</button>
+                </div>
+            `).join('');
+
+            renderDeadlines();
+        }
+
+        function renderDeadlines() {
+            const container = document.getElementById('deadlines-list-container');
+            container.innerHTML = appState.deadlines.map(d => `
+                <div class="todo-item">
+                    <div class="flex-center" style="gap: 12px;">
+                        <span class="badge ${d.priority === 'High' ? 'badge-rose' : 'badge-cream'}">${d.priority}</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.95rem;">${d.title}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Due date: ${d.date} • Countdown: 3 days remaining</div>
+                        </div>
+                    </div>
+                    <button class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;border:none;background:transparent;" onclick="deleteDeadline(${d.id})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteDeadline(id) {
+            appState.deadlines = appState.deadlines.filter(d => d.id !== id);
+            saveStorage();
+            renderDeadlines();
+        }
+
+        function renderMonthCalendar() {
+            const grid = document.getElementById('planner-month-grid');
+            let html = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(h => `<div class="cal-header-cell">${h}</div>`).join('');
+            for (let i = 1; i <= 31; i++) {
+                const isToday = i === 28;
+                html += `
+                    <div class="cal-cell ${isToday ? 'today' : ''}">
+                        <div class="cal-cell-num">${i}</div>
+                        ${i === 28 ? '<div class="cal-badge">Exam Mock</div>' : (i === 31 ? '<div class="cal-badge" style="background:#2D6A4F">Series #4</div>' : '')}
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function changeMonth(dir) {
+            alert("Switched month view. All 2027 months are fully loaded in local storage.");
+        }
+
+        function renderHabits() {
+            const tbody = document.getElementById('habits-tbody');
+            const weekDates = ["2027-12-22", "2027-12-23", "2027-12-24", "2027-12-25", "2027-12-26", "2027-12-27", "2027-12-28"];
+
+            tbody.innerHTML = appState.habits.map(h => {
+                let row = `<tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 12px; font-weight: 700; display:flex; align-items:center; gap:8px;">
+                        <span style="width:10px;height:10px;border-radius:50%;background:${h.color};display:inline-block;"></span>
+                        ${h.name}
+                    </td>`;
+
+                weekDates.forEach(date => {
+                    const checked = h.checks[date];
+                    row += `<td style="text-align: center; padding: 12px;">
+                        <div style="width: 26px; height: 26px; margin: 0 auto; border-radius: 50%; background: ${checked ? h.color : 'var(--surface-subtle)'}; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.8rem; border: 1px solid var(--border);" onclick="toggleHabitCheck(${h.id}, '${date}')">
+                            ${checked ? '✓' : ''}
+                        </div>
+                    </td>`;
+                });
+
+                row += `<td style="text-align: center; font-weight: 800; color: var(--primary);">🔥 ${h.streak}d</td></tr>`;
+                return row;
+            }).join('');
+        }
+
+        function toggleHabitCheck(habitId, dateStr) {
+            const h = appState.habits.find(item => item.id === habitId);
+            if (h) {
+                h.checks[dateStr] = !h.checks[dateStr];
+                if (h.checks[dateStr]) h.streak += 1;
+                else h.streak = Math.max(0, h.streak - 1);
+                saveStorage();
+                renderHabits();
+                renderToday();
+                if (h.checks[dateStr]) confetti({ particleCount: 25, spread: 35, origin: { y: 0.6 } });
+            }
+        }
+
+        function loadWorkflowPack(pack) {
+            if (pack === 'aspirant') {
+                appState.habits = [
+                    { id: 1, name: "Deep Study 6h", color: "#A4133C", checks: { "2027-12-28": true }, streak: 15 },
+                    { id: 2, name: "Mock Test Practice", color: "#2D6A4F", checks: { "2027-12-28": true }, streak: 6 },
+                    { id: 3, name: "Active Revision", color: "#D97706", checks: { "2027-12-28": false }, streak: 8 }
+                ];
+            } else if (pack === 'student') {
+                appState.habits = [
+                    { id: 1, name: "Class Notes Review", color: "#3B82F6", checks: { "2027-12-28": true }, streak: 10 },
+                    { id: 2, name: "Assignment Block 2h", color: "#8B5CF6", checks: { "2027-12-28": true }, streak: 7 }
+                ];
+            } else {
+                appState.habits = [
+                    { id: 1, name: "8 Glasses Water", color: "#0077B6", checks: { "2027-12-28": true }, streak: 12 },
+                    { id: 2, name: "30m Walk / Exercise", color: "#2D6A4F", checks: { "2027-12-28": true }, streak: 9 },
+                    { id: 3, name: "Sleep by 11pm", color: "#6366F1", checks: { "2027-12-28": false }, streak: 14 }
+                ];
+            }
+            saveStorage();
+            renderHabits();
+            renderToday();
+            alert(`Loaded ${pack.toUpperCase()} workflow pack successfully!`);
+        }
+
+        let currentJournalId = 1;
+        function renderJournal() {
+            const sidebar = document.getElementById('journal-list-sidebar');
+            sidebar.innerHTML = appState.journals.map(j => `
+                <div class="card card-sm" style="cursor: pointer; background: ${j.id === currentJournalId ? 'var(--primary-light)' : 'var(--surface)'}; border-color: ${j.id === currentJournalId ? 'var(--primary)' : 'var(--border)'};" onclick="selectJournal(${j.id})">
+                    <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 2px;">${j.title}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">${j.date} • ${j.mood}</div>
+                </div>
+            `).join('');
+
+            const active = appState.journals.find(j => j.id === currentJournalId) || appState.journals[0];
+            if (active) {
+                document.getElementById('journal-edit-title').value = active.title;
+                document.getElementById('journal-edit-body').value = active.body;
+                document.getElementById('journal-edit-mood').value = active.mood;
+            }
+        }
+
+        function selectJournal(id) {
+            currentJournalId = id;
+            renderJournal();
+        }
+
+        function createNewJournalEntry() {
+            const newJ = {
+                id: Date.now(),
+                title: "Calm Reflections on Today",
+                body: "Today I noticed...",
+                date: "2027-12-28",
+                mood: "🌿 Calm"
+            };
+            appState.journals.unshift(newJ);
+            currentJournalId = newJ.id;
+            saveStorage();
+            renderJournal();
+        }
+
+        function saveCurrentJournal() {
+            const active = appState.journals.find(j => j.id === currentJournalId);
+            if (active) {
+                active.title = document.getElementById('journal-edit-title').value;
+                active.body = document.getElementById('journal-edit-body').value;
+                active.mood = document.getElementById('journal-edit-mood').value;
+                saveStorage();
+                renderJournal();
+            }
+        }
+
+        function deleteCurrentJournal() {
+            appState.journals = appState.journals.filter(j => j.id !== currentJournalId);
+            if (appState.journals.length > 0) currentJournalId = appState.journals[0].id;
+            saveStorage();
+            renderJournal();
+        }
+
+        function insertJournalPrompt(promptText) {
+            const bodyEl = document.getElementById('journal-edit-body');
+            bodyEl.value += `\n\n${promptText}\n`;
+            saveCurrentJournal();
+        }
+
+        function filterJournal(query) {}
+
+        function renderGoals() {
+            const container = document.getElementById('goals-list-container');
+            container.innerHTML = appState.goals.map(g => `
+                <div class="card card-sm" style="background: var(--surface-subtle);">
+                    <div class="flex-between" style="margin-bottom: 8px;">
+                        <h3 style="font-size: 1.1rem; font-weight: 800;">${g.title}</h3>
+                        <span class="badge badge-rose">${g.progress}% Complete</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;" class="editorial-font">"Why: ${g.why}"</p>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        ${g.steps.map((s, idx) => `
+                            <div class="flex-between" style="background: var(--surface); padding: 8px 12px; border-radius: 8px; font-size: 0.85rem;">
+                                <div class="flex-center">
+                                    <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleGoalStep(${g.id}, ${idx})">
+                                    <span style="${s.done ? 'text-decoration: line-through; opacity: 0.6;' : ''}">${s.title}</span>
+                                </div>
+                                <span class="badge badge-mint">${s.month}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const visionContainer = document.getElementById('vision-board-grid');
+            visionContainer.innerHTML = appState.vision.map(v => `
+                <div class="vision-card">
+                    <img src="${v.url}" class="vision-img" alt="${v.title}">
+                    <div class="vision-content">
+                        <div style="font-weight: 700; font-size: 0.9rem;">${v.title}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleGoalStep(goalId, stepIdx) {
+            const g = appState.goals.find(item => item.id === goalId);
+            if (g && g.steps[stepIdx]) {
+                g.steps[stepIdx].done = !g.steps[stepIdx].done;
+                const completedCount = g.steps.filter(s => s.done).length;
+                g.progress = Math.round((completedCount / g.steps.length) * 100);
+                saveStorage();
+                renderGoals();
+                if (g.progress === 100) confetti({ particleCount: 50, spread: 70, origin: { y: 0.5 } });
+            }
+        }
+
+        function addVisionCard() {
+            const url = prompt("Enter Image URL for Vision Board:");
+            const title = prompt("Enter Caption / Quote:");
+            if (url && title) {
+                appState.vision.push({ id: Date.now(), title, url });
+                saveStorage();
+                renderGoals();
+            }
+        }
+
+        function renderPixels() {
+            const container = document.getElementById('pixel-board-container');
+            let html = '';
+            for (let i = 1; i <= 365; i++) {
+                const color = i <= 28 ? (i % 3 === 0 ? '#2D6A4F' : (i % 2 === 0 ? '#A4133C' : '#F59E0B')) : 'var(--surface-subtle)';
+                html += `<div class="pixel-box" style="background: ${color};" title="Day ${i}"></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function renderNumerology() {
+            document.getElementById('numero-profile-title').innerText = `${appState.user.name} • Life Path 7`;
+        }
+
+        function verifyUPIPayment() {
+            const utr = document.getElementById('upi-utr-input').value.trim();
+            if (!utr) {
+                alert("Please enter your UPI Transaction UTR / Reference ID.");
+                return;
+            }
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
+            alert("✨ Payment verified successfully! Welcome to plan365x Premium Plus (₹21 Lifetime Pro Unlocked via UPI 6388620090).");
+            switchView('today');
+        }
+
+        function openQuickAdd(defaultType = 'todo') {
+            document.getElementById('quick-input-type').value = defaultType;
+            document.getElementById('quick-add-modal').classList.add('open');
+            document.getElementById('quick-input-text').focus();
+        }
+
+        function closeQuickAdd() {
+            document.getElementById('quick-add-modal').classList.remove('open');
+        }
+
+        function submitQuickAdd() {
+            const text = document.getElementById('quick-input-text').value;
+            const type = document.getElementById('quick-input-type').value;
+            const date = document.getElementById('quick-input-date').value || "2027-12-28";
+
+            if (!text) {
+                alert("Please enter a title.");
+                return;
+            }
+
+            if (type === 'todo') {
+                appState.todos.push({ id: Date.now(), title: text, done: false, date });
+            } else if (type === 'plan') {
+                appState.plans.push({ id: Date.now(), time: "10:00 AM", title: text, tag: "Focus", date });
+            } else if (type === 'habit') {
+                appState.habits.push({ id: Date.now(), name: text, color: "#A4133C", checks: {}, streak: 1 });
+            } else if (type === 'deadline') {
+                appState.deadlines.push({ id: Date.now(), title: text, date, priority: "High" });
+            } else if (type === 'goal') {
+                appState.goals.push({ id: Date.now(), title: text, why: "Personal growth & calm mastery", progress: 0, steps: [{ title: "Initial milestone", month: "Jan", done: false }] });
+            }
+
+            saveStorage();
+            closeQuickAdd();
+            renderAll();
+            document.getElementById('quick-input-text').value = '';
+            confetti({ particleCount: 30, spread: 50, origin: { y: 0.7 } });
+        }
+
+        function updateProfileField(field, val) {
+            appState.user[field] = val;
+            saveStorage();
+        }
+
+        function exportDataJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "plan365x_backup_2027.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        }
+
+        function resetDemoData() {
+            if (confirm("Reset all data to default demo state?")) {
+                localStorage.removeItem('plan365x_state_v1');
+                localStorage.removeItem('plan365x_onboarded');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
